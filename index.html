@@ -148,4 +148,34 @@ function nextQuestion(){index++;if(mode==='level'&&index>=30){finish(true);retur
 function finish(win){document.getElementById('game').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('resultTitle').textContent=mode==='chapter'?'本章測驗完成！':win?'恭喜通關！':'挑戰失敗';document.getElementById('resultScore').textContent=correct+' / '+attempted;document.getElementById('resultDesc').textContent=mode==='chapter'?'你已完成「'+LESSONS[currentChapterIndex][0]+'」本次全部 '+deck.length+' 題。':win?'你完成了全部 30 題！繼續練習，讓正確率更穩定。':'三條命已用完，再試一次把錯題補強吧！';document.getElementById('correctNum').textContent=correct;document.getElementById('wrongNum').textContent=wrong.length;document.getElementById('accuracy').textContent=`${attempted?Math.round(correct/attempted*100):0}%`;let list=document.getElementById('wrongList');list.innerHTML=wrong.length?'<h3>本次錯題</h3>'+wrong.map((x,i)=>`<div class="wrongitem"><b>${i+1}. ${escapeHtml(x.q)}</b><br>正確答案：${escapeHtml(x.correct)}</div>`).join(''):'<p>太棒了！本次沒有答錯。</p>';document.getElementById('progress').style.width='100%';const again=document.querySelector('#result .actions .btn.primary');if(mode==='chapter'){again.textContent='再考本章';again.onclick=()=>startChapter(currentChapterIndex)}else{again.textContent='再挑戰一次';again.onclick=()=>start('level')}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function goHome(){['game','result','study'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('home').classList.remove('hidden')}
+
+/* HOME_BUTTON_BINDING_FIX: explicit event binding */
+(function bindHomeActions(){
+  const bind=()=>{
+    const buttons=document.querySelectorAll('#home .modes > button.mode');
+    const actions=[openStudy,showChapterSelect,()=>start('infinite'),()=>start('level')];
+    buttons.forEach((button,i)=>{
+      if(actions[i]){
+        button.onclick=null;
+        button.addEventListener('click',event=>{
+          event.preventDefault();
+          try{actions[i]();}
+          catch(error){
+            console.error('考試系統啟動失敗：',error);
+            let notice=document.getElementById('startupError');
+            if(!notice){
+              notice=document.createElement('p');
+              notice.id='startupError';
+              notice.style.cssText='margin:12px 0;padding:12px;border:1px solid #ff6877;border-radius:10px;color:#ffb4bd;line-height:1.5';
+              document.querySelector('#home .panel').appendChild(notice);
+            }
+            notice.textContent='功能啟動失敗：'+(error&&error.message?error.message:String(error))+'。請截圖回報。';
+          }
+        });
+      }
+    });
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});
+  else bind();
+})();
 </script></body></html>
