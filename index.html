@@ -119,7 +119,7 @@ const QNA_QUESTIONS=[
 {id:193,type:"tf",q:"「跑道入侵」係指在機場內，航空器、車輛或人員異常出現在航空器起降保護區平面上，這個敘述？",a:true},
 {id:194,type:"mc",q:"在機場操作區內駕車，當不確定自己所在位置時，應採取哪種措施？",opts:["繼續往前走，看看是否有認識的標的物可供參考","雖然不確定如何開車過來的，仍試著返回出發點","立刻靠道緣（或草坪）停止，不要影響航空器或車輛行進，並連絡塔臺或航務組協助","以上皆非"],a:2}
 ];
-\nlet currentChapterIndex=-1;
+let currentChapterIndex=-1;
 function chapterQuestionIds(lesson){const ids=new Set();const s=lesson[4]||'';const re=/(\d+)\s*[–—-]\s*(\d+)|(\d+)/g;let m;while((m=re.exec(s))!==null){if(m[1]){const a=Number(m[1]),b=Number(m[2]);for(let n=Math.min(a,b);n<=Math.max(a,b);n++)ids.add(n);}else if(m[3])ids.add(Number(m[3]));}return [...ids];}
 function questionsForChapter(i){const ids=new Set(chapterQuestionIds(LESSONS[i]));const base=allQuestions().filter(q=>ids.has(q.id));return i===10?[...base,...PHOTO_QUESTIONS]:i===11?[...base,...MAP_QUESTIONS]:base;}
 function showChapterSelect(){document.getElementById('chapterSelect').classList.remove('hidden');renderChapterList();document.getElementById('chapterSelect').scrollIntoView({behavior:'smooth',block:'nearest'});}
