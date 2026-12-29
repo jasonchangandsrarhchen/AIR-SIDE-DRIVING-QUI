@@ -105,9 +105,7 @@ const LESSONS = [
 ],"看圖順序：先看標線／燈／牌／設施種類，再確認題目問位置、方向或用途。","題號 195–225"]
 ];
 // 依原始 PDF 的 A→B→C→D 順序：第 11 章填圖題在前，第 12 章照片題在後。
-[LESSONS[10],LESSONS[11]]=[LESSONS[11],LESSONS[10]];
-LESSONS[10][0]=LESSONS[10][0].replace(/^\d+｜/,"11｜");
-LESSONS[11][0]=LESSONS[11][0].replace(/^\d+｜/,"12｜");
+// 保留原始正確順序：第 11 章填圖題，第 12 章照片題；不再交換章節資料。
 function openStudy(){document.getElementById('home').classList.add('hidden');document.getElementById('game').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('study').classList.remove('hidden');renderLessons();}
 function renderLessons(){const box=document.getElementById('lessonList');if(box.dataset.ready==='1')return;box.innerHTML=LESSONS.map((l,i)=>'<details class="lesson"><summary><span class="studycount">單元 '+String(i+1).padStart(2,'0')+'</span>　'+escapeHtml(l[0].replace(/^\d+｜/,''))+'</summary><div class="lessonbody"><p>'+escapeHtml(l[1])+'</p><ul>'+l[2].map(v=>'<li>'+escapeHtml(v)+'</li>').join('')+'</ul><div class="keyline"><b>記憶重點：</b>'+escapeHtml(l[3])+'</div><p class="studycount">'+escapeHtml(l[4])+'</p></div></details>').join('');box.dataset.ready='1';}
 
