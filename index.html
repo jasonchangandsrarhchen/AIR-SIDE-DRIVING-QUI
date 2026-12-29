@@ -113,6 +113,8 @@ const LESSONS = [
 "跑道標線為白色、滑行道標線為黃色；不要將跑道標線顏色與滑行道標線顏色顛倒。"
 ],"看圖順序：先看標線／燈／牌／設施種類，再確認題目問位置、方向或用途。","題號 195–225"]
 ];
+// 依使用者要求交換第 10、11 章的內容與標題；第 12 章問答題、第 13 章照片題維持原位。
+[LESSONS[9],LESSONS[10]]=[LESSONS[10],LESSONS[9]];
 // 依原始 PDF 的 A→B→C→D 順序：第 11 章填圖題在前，第 12 章照片題在後。
 // 保留原始正確順序：第 11 章填圖題，第 12 章照片題；不再交換章節資料。
 function openStudy(){document.getElementById('home').classList.add('hidden');document.getElementById('game').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('study').classList.remove('hidden');renderLessons();}
@@ -132,7 +134,7 @@ const QNA_QUESTIONS=[
 ];
 let currentChapterIndex=-1;
 function chapterQuestionIds(lesson){const ids=new Set();const s=lesson[4]||'';const re=/(\d+)\s*[–—-]\s*(\d+)|(\d+)/g;let m;while((m=re.exec(s))!==null){if(m[1]){const a=Number(m[1]),b=Number(m[2]);for(let n=Math.min(a,b);n<=Math.max(a,b);n++)ids.add(n);}else if(m[3])ids.add(Number(m[3]));}return [...ids];}
-function questionsForChapter(i){const lesson=LESSONS[i];if(i===10)return MAP_QUESTIONS;if(i===12)return PHOTO_QUESTIONS;const ids=new Set(chapterQuestionIds(lesson));return allQuestions().filter(q=>ids.has(q.id));}
+function questionsForChapter(i){const lesson=LESSONS[i];if(i===9)return MAP_QUESTIONS;if(i===12)return PHOTO_QUESTIONS;const ids=new Set(chapterQuestionIds(lesson));return allQuestions().filter(q=>ids.has(q.id));}
 function showChapterSelect(){document.getElementById('chapterSelect').classList.remove('hidden');renderChapterList();document.getElementById('chapterSelect').scrollIntoView({behavior:'smooth',block:'nearest'});}
 function showChapterSelectFromStudy(){document.getElementById('study').classList.add('hidden');document.getElementById('home').classList.remove('hidden');showChapterSelect();}
 function renderChapterList(){const box=document.getElementById('chapterList');box.dataset.ready='1';box.innerHTML='';LESSONS.forEach((l,i)=>{const n=questionsForChapter(i).length;const btn=document.createElement('button');btn.className='mode';btn.style.width='100%';btn.style.minHeight='0';btn.style.textAlign='left';btn.disabled=!n;btn.innerHTML='<strong>第 '+(i+1)+' 章｜'+escapeHtml(l[0].replace(/^\\d+｜/,''))+'</strong><small>'+(n?'可作答 '+n+' 題，完成本章全部題目':'本章互動題目尚未匯入')+'</small><span class="pill">'+(n?'開始本章測驗':'尚未開放')+'</span>';if(n)btn.onclick=()=>startChapter(i);box.appendChild(btn);});box.dataset.ready='1';}
